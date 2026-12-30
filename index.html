@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>3D Printer Smart Monitoring</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+    <header>
+        <h1>3D PRINTER SMART MONITORING</h1>
+        <p>IoT Based Intelligent Monitoring Dashboard</p>
+
+        <div class="connection">
+            <span id="connectionStatus">Connecting...</span>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- SENSOR CARDS -->
+
+        <section class="dashboard">
+
+            <div class="card">
+                <h3>Temperature</h3>
+                <div class="value">
+                    <span id="temperature">--</span> °C
+                </div>
+                <p id="tempStatus">Waiting for data</p>
+            </div>
+
+            <div class="card">
+                <h3>Humidity</h3>
+                <div class="value">
+                    <span id="humidity">--</span> %
+                </div>
+                <p>Environment Humidity</p>
+            </div>
+
+            <div class="card">
+                <h3>IR Detection</h3>
+                <div class="value" id="irStatus">
+                    --
+                </div>
+                <p>Object / Filament Status</p>
+            </div>
+
+            <div class="card">
+                <h3>Temperature Alert</h3>
+                <div class="value" id="ledStatus">
+                    --
+                </div>
+                <p>LED Indicator</p>
+            </div>
+
+            <div class="card">
+                <h3>IR Alert</h3>
+                <div class="value" id="buzzerStatus">
+                    --
+                </div>
+                <p>Buzzer Indicator</p>
+            </div>
+
+            <div class="card">
+                <h3>System Status</h3>
+                <div class="value" id="systemStatus">
+                    --
+                </div>
+                <p>Overall Monitoring</p>
+            </div>
+
+        </section>
+
+        <!-- MAGNETIC DATA -->
+
+        <h2>Magnetic Sensor Readings</h2>
+
+        <section class="magnetic">
+
+            <div class="mag-card">
+                <h3>Magnetic X</h3>
+                <span id="magX">--</span>
+            </div>
+
+            <div class="mag-card">
+                <h3>Magnetic Y</h3>
+                <span id="magY">--</span>
+            </div>
+
+            <div class="mag-card">
+                <h3>Magnetic Z</h3>
+                <span id="magZ">--</span>
+            </div>
+
+        </section>
+
+        <!-- GRAPHS -->
+
+        <h2>Sensor Data Analysis</h2>
+
+        <section class="charts">
+
+            <div class="chart-card">
+                <h3>Temperature History</h3>
+                <canvas id="temperatureChart"></canvas>
+            </div>
+
+            <div class="chart-card">
+                <h3>Humidity History</h3>
+                <canvas id="humidityChart"></canvas>
+            </div>
+
+        </section>
+
+        <section class="last-update">
+            Last Updated: <span id="lastUpdated">--</span>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>3D Printer Smart Monitoring System | ESP32 + ThingSpeak</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
